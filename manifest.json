@@ -1,0 +1,11 @@
+{
+  "name": "Diapason",
+  "short_name": "Diapason",
+  "description": "Accordeur guitare minimaliste, sans publicité",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f0f0f",
+  "theme_color": "#0f0f0f",
+  "orientation": "portrait",
+  "categories": ["music", "utilities"]
+}

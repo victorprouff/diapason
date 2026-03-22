@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0f0f0f">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Diapason</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <p class="app-title">diapason</p>
+
+    <div class="note-wrap">
+      <span id="note">—</span><span id="octave"></span>
+    </div>
+
+    <p id="freq" class="freq">— Hz</p>
+
+    <div class="meter">
+      <div class="meter-labels">
+        <span>♭ −50</span>
+        <span>0</span>
+        <span>+50 ♯</span>
+      </div>
+      <div class="meter-track">
+        <div class="meter-center-line"></div>
+        <div id="needle" class="needle"></div>
+      </div>
+      <p id="cents" class="cents-text">— cents</p>
+    </div>
+
+    <div class="strings">
+      <div class="str" data-note="E2">E₂</div>
+      <div class="str" data-note="A2">A</div>
+      <div class="str" data-note="D3">D</div>
+      <div class="str" data-note="G3">G</div>
+      <div class="str" data-note="B3">B</div>
+      <div class="str" data-note="E4">E₄</div>
+    </div>
+
+    <button id="btn">▶</button>
+
+    <p class="ref">La₄ = 440 Hz</p>
+  </div>
+
+  <script src="tuner.js"></script>
+</body>
+</html>
