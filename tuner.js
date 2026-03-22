@@ -177,7 +177,7 @@ class Tuner {
   render(freq) {
     const { note, oct, cents } = this.noteInfo(freq);
     const abs = Math.abs(cents);
-    const cls = abs <= 5 ? 'in-tune' : abs <= 20 ? 'close' : '';
+    const cls = abs <= 5 ? 'in-tune' : cents > 0 ? 'sharp' : 'flat';
 
     this.$note.textContent   = note;
     this.$note.className     = cls;
@@ -188,7 +188,7 @@ class Tuner {
     // Needle: map −50..+50 cents → 0..100%
     const pct = Math.max(0, Math.min(100, 50 + cents));
     this.$needle.style.left = `${pct}%`;
-    this.$needle.className  = cls ? `needle ${cls}` : 'needle';
+    this.$needle.className  = `needle ${cls}`;
 
     // Highlight the closest guitar string
     const cs = this.closestString(freq);

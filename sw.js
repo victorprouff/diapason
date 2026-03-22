@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE  = 'diapason-v1';
+const CACHE  = 'diapason-v2';
 const ASSETS = ['/', '/index.html', '/style.css', '/tuner.js', '/manifest.json'];
 
 self.addEventListener('install', e => {

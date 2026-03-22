@@ -30,7 +30,7 @@ body {
   font-size: 0.85rem;
   letter-spacing: 0.4em;
   text-transform: uppercase;
-  color: #2e2e2e;
+  color: #555;
 }
 
 /* Note display */
@@ -44,26 +44,27 @@ body {
 #note {
   font-size: 8rem;
   font-weight: 700;
-  color: #ddd;
+  color: #f0f0f0;
   transition: color 0.12s;
   min-width: 1.1ch;
   text-align: center;
 }
 
 #note.in-tune { color: #22c55e; }
-#note.close   { color: #f59e0b; }
+#note.sharp   { color: #f97316; }
+#note.flat    { color: #60a5fa; }
 
 #octave {
   font-size: 2.2rem;
   font-weight: 300;
-  color: #444;
+  color: #888;
   padding-bottom: 0.45em;
 }
 
 /* Frequency */
 .freq {
   font-size: 0.95rem;
-  color: #3a3a3a;
+  color: #666;
   font-variant-numeric: tabular-nums;
 }
 
@@ -81,7 +82,7 @@ body {
   display: flex;
   justify-content: space-between;
   font-size: 0.68rem;
-  color: #2e2e2e;
+  color: #555;
 }
 
 .meter-track {
@@ -98,7 +99,7 @@ body {
   top: -6px;
   bottom: -6px;
   width: 1px;
-  background: #252525;
+  background: #444;
   transform: translateX(-50%);
 }
 
@@ -109,23 +110,18 @@ body {
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: #555;
+  background: #777;
   transform: translate(-50%, -50%);
   transition: left 0.08s ease-out, background 0.12s, box-shadow 0.12s;
 }
 
-.needle.in-tune {
-  background: #22c55e;
-  box-shadow: 0 0 10px #22c55e55;
-}
-
-.needle.close {
-  background: #f59e0b;
-}
+.needle.in-tune { background: #22c55e; box-shadow: 0 0 10px #22c55e55; }
+.needle.sharp   { background: #f97316; box-shadow: 0 0 8px #f9731644; }
+.needle.flat    { background: #60a5fa; box-shadow: 0 0 8px #60a5fa44; }
 
 .cents-text {
   font-size: 0.75rem;
-  color: #333;
+  color: #666;
   font-variant-numeric: tabular-nums;
 }
 
@@ -139,12 +135,12 @@ body {
   width: 2.8rem;
   height: 2.8rem;
   border-radius: 50%;
-  border: 1px solid #1a1a1a;
+  border: 1px solid #2a2a2a;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 0.72rem;
-  color: #2e2e2e;
+  color: #555;
   transition: border-color 0.15s, color 0.15s, background 0.15s;
 }
 
@@ -185,5 +181,5 @@ body {
 /* Reference */
 .ref {
   font-size: 0.68rem;
-  color: #252525;
+  color: #444;
 }
