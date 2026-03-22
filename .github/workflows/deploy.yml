@@ -13,6 +13,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Bump service worker cache version
+        run: |
+          SHA=$(git rev-parse --short HEAD)
+          sed -i "s/const CACHE  = 'diapason-v[^']*'/const CACHE  = 'diapason-$SHA'/" sw.js
+
       - name: Deploy via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.4
         with:

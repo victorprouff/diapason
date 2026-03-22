@@ -38,6 +38,8 @@ Dans **Settings → Secrets and variables → Actions** de ton repo GitHub :
 Une fois les secrets en place, chaque push sur `main` déploie automatiquement.
 Tu peux aussi déclencher un déploiement manuellement depuis l'onglet **Actions** du repo.
 
+> **Cache service worker** : la version du cache (`sw.js`) est automatiquement mise à jour avec le SHA du commit à chaque déploiement. Pas besoin de la bumper manuellement.
+
 ## Stack
 
 HTML · CSS · JavaScript vanilla — aucune dépendance, aucun build step.
