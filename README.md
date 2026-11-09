@@ -22,24 +22,25 @@ python3 -m http.server 8080
 
 ## Déploiement
 
-Le déploiement est automatisé via GitHub Actions sur chaque push sur `main`.
+Le site est servi par un conteneur **nginx** (voir `Dockerfile` et `nginx.conf`) et déployé sur **Dokploy**.
 
-### Secrets à configurer
+### Configuration Dokploy
 
-Dans **Settings → Secrets and variables → Actions** de ton repo GitHub :
+1. Créer une **Application** → source **GitHub**, repo `diapason`, branche `main`.
+2. Build type : **Dockerfile** (chemin `./Dockerfile`).
+3. **Domains** : `diapason.victorprouff.fr`, port conteneur `80`, HTTPS activé (Let's Encrypt).
+   > HTTPS est indispensable : le navigateur bloque l'accès au micro sinon.
+4. Activer **Autodeploy** : chaque push sur `main` redéploie le site.
 
-| Secret | Description |
-|---|---|
-| `FTP_SERVER` | Adresse du serveur FTP (ex: `ftp.example.com`) |
-| `FTP_USERNAME` | Identifiant FTP |
-| `FTP_PASSWORD` | Mot de passe FTP |
-| `FTP_SERVER_DIR` | Répertoire cible sur le serveur (ex: `/www/diapason/`) |
+### Tester l'image en local
 
-Une fois les secrets en place, chaque push sur `main` déploie automatiquement.
-Tu peux aussi déclencher un déploiement manuellement depuis l'onglet **Actions** du repo.
+```bash
+docker build -t diapason . && docker run --rm -p 8080:80 diapason
+# → http://localhost:8080
+```
 
-> **Cache service worker** : la version du cache (`sw.js`) est automatiquement mise à jour avec le SHA du commit à chaque déploiement. Pas besoin de la bumper manuellement.
+> **Cache service worker** : la version du cache (`sw.js`) est calculée au build à partir de l'empreinte des fichiers du site. Elle change automatiquement dès qu'un fichier est modifié, pas besoin de la bumper manuellement.
 
 ## Stack
 
-HTML · CSS · JavaScript vanilla — aucune dépendance, aucun build step.
+HTML · CSS · JavaScript vanilla — aucune dépendance, aucun build step (nginx pour servir les fichiers).
